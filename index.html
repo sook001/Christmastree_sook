@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b28">
+  <title>คืนมหัศจรรย์ใต้ต้นคริสต์มาส</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="scene">
+    <canvas id="tree-canvas" aria-label="ฉากต้นคริสต์มาส 3 มิติ ลากเพื่อหมุนและคลิกของขวัญเพื่อเก็บ"></canvas>
+    <div class="loading" id="loading">กำลังเตรียมฉากคริสต์มาส...</div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="คืนมหัศจรรย์ใต้ต้นคริสต์มาส">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-copy">
+          <strong>WINTER WISHES</strong>
+          <span>A little christmas wonder</span>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="ปิดเสียง" title="ปิดเสียง">♫</button>
+        <button class="quiet-button" id="rhythm-toggle" type="button">ซ่อนเกม</button>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A cozy winter night</p>
+      <h1 id="page-title">คืนมหัศจรรย์<br>ใต้ต้นคริสต์มาส</h1>
+      <p>หมุนดูรอบต้นไม้ ตามหาของขวัญ แล้วลองจับจังหวะเพลงคริสต์มาส</p>
+    </section>
+
+    <aside class="quest-card" aria-label="ภารกิจตามหาของขวัญ">
+      <div class="quest-heading"><span>ภารกิจเล็กๆ</span><b id="gift-count">0 / 5</b></div>
+      <h2>ของขวัญที่ซ่อนอยู่</h2>
+      <p id="gift-message">ลองหมุนต้นไม้ดู อาจมีของขวัญรออยู่ด้านหลัง</p>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="gift-progress"></div></div>
+      <div class="gift-list" id="gift-list" aria-label="ของขวัญที่เก็บได้" aria-live="polite"></div>
+    </aside>
+
+    <div class="drag-hint" id="drag-hint"><span class="drag-icon" aria-hidden="true">↔</span> กดค้างแล้วลากเพื่อหมุนต้นไม้</div>
+
+    <section class="rhythm-panel" id="rhythm-panel" aria-label="เกมจับจังหวะ">
+      <div class="rhythm-head">
+        <div class="rhythm-title">
+          <span class="music-mark" aria-hidden="true">♫</span>
+          <div class="rhythm-copy">
+            <strong id="song-title">We Wish You a Merry Christmas</strong>
+            <span id="song-info">WINTER RHYTHM · กดให้ตรงจังหวะ</span>
+          </div>
+        </div>
+        <div class="rhythm-stats" aria-label="คะแนน">
+          <div><span>SCORE</span><b id="game-score">000000</b></div>
+          <div><span>COMBO</span><b id="game-combo">0</b></div>
+        </div>
+      </div>
+      <div class="rhythm-controls">
+        <div class="mode-select" role="group" aria-label="จำนวนเลน">
+          <button class="mode-button is-selected" type="button" data-mode="4" aria-pressed="true">4K</button>
+          <button class="mode-button" type="button" data-mode="5" aria-pressed="false">5K</button>
+          <button class="mode-button" type="button" data-mode="7" aria-pressed="false">7K</button>
+        </div>
+        <label class="speed-control" for="song-tempo">
+          <span>TEMPO</span>
+          <select id="song-tempo" aria-label="ความเร็วเพลงและโน้ต">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+            <option value="2.5">2.5x</option>
+            <option value="3">3.0x</option>
+          </select>
+        </label>
+        <label class="song-control" for="song-select">
+          <span>SONG</span>
+          <select id="song-select" aria-label="เลือกเพลง">
+            <option value="we-wish">We Wish You a Merry Christmas</option>
+            <option value="jingle-bells">Jingle Bells</option>
+            <option value="deck-the-halls">Deck the Halls</option>
+            <option value="lao-duang-duean">ลาวดวงเดือน</option>
+          </select>
+        </label>
+        <div class="game-feedback">
+          <span class="judgement" id="game-judgement">READY</span>
+          <span class="game-status" id="game-status">เลือกโหมดแล้วกดเริ่มเกม</span>
+        </div>
+        <button class="quiet-button width-toggle" id="game-width-toggle" type="button" aria-pressed="false" title="เล่นเกมเต็มจอแนวตั้ง">เต็มจอ</button>
+        <button class="quiet-button game-start" id="game-start" type="button">เริ่มเกม</button>
+      </div>
+      <div class="game-board" id="game-board" tabindex="0" aria-label="โน้ตจะเลื่อนลงมา ให้กดปุ่มคีย์บอร์ดตามเลนเมื่อโน้ตถึงเส้นตัดสิน">
+        <div class="game-lanes" id="game-lanes"></div>
+        <div class="judgement-line" aria-hidden="true"></div>
+      </div>
+      <div class="game-footer">
+        <span>กดปุ่มคีย์บอร์ดตามเลนเมื่อโน้ตถึงเส้นตัดสิน</span>
+        <span>PERFECT · GREAT · GOOD · MISS</span>
+      </div>
+    </section>
+    <div class="game-scrim" id="game-scrim" hidden></div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
